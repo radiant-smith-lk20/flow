@@ -29,7 +29,7 @@ contract RestartStream_Integration_Test is Integration_Test {
         flow.restartStream({ streamId: streamId, ratePerSecond: RATE_PER_SECOND });
     }
 
-    function test_RevertWhen_CallerUnauthorized_Recipient()
+    function test_RevertWhen_CallerRecipient()
         external
         whenNotDelegateCalled
         givenNotNull
@@ -43,7 +43,7 @@ contract RestartStream_Integration_Test is Integration_Test {
         flow.restartStream({ streamId: defaultStreamId, ratePerSecond: RATE_PER_SECOND });
     }
 
-    function test_RevertWhen_CallerUnauthorized_MaliciousThirdParty()
+    function test_RevertWhen_CallerMaliciousThirdParty()
         external
         whenNotDelegateCalled
         givenNotNull
@@ -89,8 +89,8 @@ contract RestartStream_Integration_Test is Integration_Test {
         bool isPaused = flow.isPaused(defaultStreamId);
         assertFalse(isPaused);
 
-        uint128 actualratePerSecond = flow.getRatePerSecond(defaultStreamId);
-        assertEq(actualratePerSecond, RATE_PER_SECOND, "ratePerSecond");
+        uint128 actualRatePerSecond = flow.getRatePerSecond(defaultStreamId);
+        assertEq(actualRatePerSecond, RATE_PER_SECOND, "ratePerSecond");
 
         uint40 actualLastTimeUpdate = flow.getLastTimeUpdate(defaultStreamId);
         assertEq(actualLastTimeUpdate, block.timestamp, "lastTimeUpdate");
